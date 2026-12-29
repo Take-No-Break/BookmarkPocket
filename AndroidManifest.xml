@@ -1,0 +1,21 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="dev.eric.bookmarks" android:versionCode="3" android:versionName="0.3.0">
+ <uses-sdk android:minSdkVersion="29" android:targetSdkVersion="35"/>
+ <uses-permission android:name="android.permission.INTERNET"/>
+ <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+ <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC"/>
+ <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+ <uses-permission android:name="android.permission.WAKE_LOCK"/>
+ <application android:label="Bookmark Pocket" android:icon="@drawable/icon" android:theme="@style/Pocket"
+   android:allowBackup="false" android:fullBackupContent="false" android:usesCleartextTraffic="false" android:enableOnBackInvokedCallback="true">
+  <service android:name=".Transfer" android:foregroundServiceType="dataSync" android:exported="false" android:stopWithTask="false"/>
+  <receiver android:name=".Transfer$Cancel" android:exported="false"/>
+  <activity android:name=".Login" android:exported="false" android:windowSoftInputMode="adjustResize"/>
+  <activity android:name=".Main" android:exported="true" android:windowSoftInputMode="adjustResize"
+   android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode">
+   <intent-filter>
+    <action android:name="android.intent.action.MAIN"/>
+    <category android:name="android.intent.category.LAUNCHER"/>
+   </intent-filter>
+  </activity>
+ </application>
+</manifest>
