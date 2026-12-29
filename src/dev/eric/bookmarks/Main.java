@@ -55,7 +55,7 @@ public final class Main extends Screen {
         header.addView(icon,dp(43),dp(43));
         LinearLayout heading=stack();header.addView(heading);flex(heading,10);
         text(heading,"Bookmark Pocket",19,INK,true);
-        text(heading,Lang.t("pixiv ブックマーク保存  •  非公式","pixiv bookmarks • Unofficial"),12,MUTED,false);gap(body,16);
+        text(heading,Lang.t("pixiv ブックマーク保存  •  非公式","Download Pixiv Bookmark on your phone"),12,MUTED,false);gap(body,16);
 
         language=button(header,Lang.english?"日本語":"English",false,v->{
             prefs.edit().putBoolean("english",!Lang.english).apply();
@@ -124,7 +124,7 @@ public final class Main extends Screen {
                 }else notifySettings();
             } else rememberMode();
         });
-        button(body,Lang.t("使い方とライセンス  ·  0.3.0","Help and license  ·  0.3.0"),false,v->about());gap(body,10);
+        button(body,Lang.t("使い方とライセンス  ·  1.0.0","Help and license  ·  1.0.0"),false,v->about());gap(body,10);
         LinearLayout foot=stack();foot.setBackgroundColor(WHITE);foot.setPadding(dp(18),dp(8),dp(18),dp(12));root.addView(foot,-1,-2);
         status=text(foot,Lang.t("初回は 3 作品でお試しください。","Try three works first."),13,INK,false);
         bar=new ProgressBar(this,null,android.R.attr.progressBarStyleHorizontal);bar.setIndeterminate(true);
@@ -292,7 +292,7 @@ public final class Main extends Screen {
         try(InputStream in=getAssets().open("PixivUtil2-LICENSE.txt"); Scanner scanner=new Scanner(in,"UTF-8")){
             legal=scanner.useDelimiter("\\A").next();
         }catch(Exception ignored){}
-        new AlertDialog.Builder(this).setTitle("Bookmark Pocket  0.3.0").setMessage(
-          Lang.t("PixivUtil2 のメニュー 6 を基にした非公式の Android 移植版です。\n\nログイン後、プロフィールを開いてから上の「戻る」を押すと、URL から ID を入力できる場合があります。必ずご自身の ID を確認してください。外部アカウント認証は未対応です。\n\n保存先直下と作者別フォルダの作品ID・ページが同じ画像をスキップします。保存済み画像の移動や改名はしません。内部ストレージの専用フォルダを使用してください。作品情報や画像は暗号化されません。\n\nログイン状態は端末内の WebView で管理し、一覧と作品情報の取得時に www.pixiv.net にのみ使用します。画像の保存元は i.pximg.net です。\n\n利用規約と作者の権利を尊重してご利用ください。\n\nhttps://github.com/Nandaka/PixivUtil2\n\n","Unofficial Android adaptation of PixivUtil2 bookmark mode 6.\n\nSign in to pixiv, visit your profile, then tap Back. Check your numeric ID. External sign-in providers are unsupported.\n\nSaved pages are identified by ID and page number in the chosen folder and artist subfolders. Existing files are never moved or renamed. Use a dedicated local folder. Saved images and metadata are unencrypted.\n\nThe WebView manages your session. Only www.pixiv.net receives cookies for bookmark and work requests. Original images come from i.pximg.net.\n\nRespect the site terms and artists’ rights.\n\nhttps://github.com/Nandaka/PixivUtil2\n\n")+legal).setPositiveButton(Lang.t("閉じる","Close"),null).show();
+        new AlertDialog.Builder(this).setTitle("Bookmark Pocket  1.0.0").setMessage(
+          Lang.t("pixivのブックマークをスマホに保存する非公式アプリです。\n\nログイン後、プロフィールを開いてから上の「戻る」を押すと、URL から ID を入力できる場合があります。必ずご自身の ID を確認してください。外部アカウント認証は未対応です。\n\n保存先直下と作者別フォルダの作品ID・ページが同じ画像をスキップします。保存済み画像の移動や改名はしません。内部ストレージの専用フォルダを使用してください。作品情報や画像は暗号化されません。\n\nログイン状態は端末内の WebView で管理し、一覧と作品情報の取得時に www.pixiv.net にのみ使用します。画像の保存元は i.pximg.net です。\n\n利用規約と作者の権利を尊重してご利用ください。\n\nhttps://github.com/Nandaka/PixivUtil2\n\n","Download Pixiv Bookmark on your phone. Unofficial app.\n\nSign in to pixiv, visit your profile, then tap Back. Check your numeric ID. External sign-in providers are unsupported.\n\nSaved pages are identified by ID and page number in the chosen folder and artist subfolders. Existing files are never moved or renamed. Use a dedicated local folder. Saved images and metadata are unencrypted.\n\nThe WebView manages your session. Only www.pixiv.net receives cookies for bookmark and work requests. Original images come from i.pximg.net.\n\nRespect the site terms and artists’ rights.\n\nhttps://github.com/Nandaka/PixivUtil2\n\n")+legal).setPositiveButton(Lang.t("閉じる","Close"),null).show();
     }
 }
