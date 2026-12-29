@@ -17,6 +17,6 @@ fi
 "$BT/d8" --min-api 29 --lib "$PLAT" --output "$D" "$D"/classes/dev/eric/bookmarks/*.class
 (cd "$D"; zip -q -0 base.apk classes.dex)
 "$BT/zipalign" -f 4 "$D/base.apk" "$D/aligned.apk"
-APK=out/BookmarkPocket-0.3.0.apk
+APK=out/BookmarkPocket-1.0.0.apk
 "$BT/apksigner" sign --ks "${KEYSTORE:?}" --ks-pass env:KS_PASS --out "$APK" "$D/aligned.apk"
 "$BT/apksigner" verify --verbose --print-certs "$APK"
